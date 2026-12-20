@@ -3,6 +3,36 @@ const nextConfig = {
   poweredByHeader: false,
   compress: true,
   reactStrictMode: true,
+  // Phase 2 (one-domain consolidation): every .com page 301s to its telesads.org
+  // counterpart. Explicit per-page sources only — /robots.txt and /sitemap.xml are
+  // NOT intercepted. Map tested live 20 Dec 2026 (results/phase2-2026-12-20).
+  async redirects() {
+    return [
+    { source: "/about", destination: "https://telesads.org/about/", permanent: true },
+    { source: "/agent", destination: "https://telesads.org/agent/", permanent: true },
+    { source: "/binary-trading-ads", destination: "https://telesads.org/binary-trading-ads/", permanent: true },
+    { source: "/blog", destination: "https://telesads.org/blog/", permanent: true },
+    { source: "/blog/advertising-trading-channels-without-breaking-compliance", destination: "https://telesads.org/blog/advertising-trading-channels-without-breaking-compliance/", permanent: true },
+    { source: "/blog/how-to-vet-a-telegram-channel-before-buying-a-placement", destination: "https://telesads.org/blog/how-to-vet-a-telegram-channel-before-buying-a-placement/", permanent: true },
+    { source: "/blog/telegram-ads-vs-channel-placements", destination: "https://telesads.org/blog/telegram-ads-vs-channel-placements/", permanent: true },
+    { source: "/blog/why-your-telegram-channel-loses-members-after-a-campaign", destination: "https://telesads.org/blog/why-your-telegram-channel-loses-members-after-a-campaign/", permanent: true },
+    { source: "/contact", destination: "https://telesads.org/contact/", permanent: true },
+    { source: "/crypto-ads", destination: "https://telesads.org/crypto-ads/", permanent: true },
+    { source: "/forex-ads", destination: "https://telesads.org/forex-ads/", permanent: true },
+    { source: "/how-to-advertise-on-telegram", destination: "https://telesads.org/how-to-advertise-on-telegram/", permanent: true },
+    { source: "/pocket-option-ads", destination: "https://telesads.org/pocket-option-ads/", permanent: true },
+    { source: "/quotex-ads", destination: "https://telesads.org/quotex-ads/", permanent: true },
+    { source: "/sectors", destination: "https://telesads.org/sectors/", permanent: true },
+    { source: "/services", destination: "https://telesads.org/services/", permanent: true },
+    { source: "/telegram-ads-cost", destination: "https://telesads.org/telegram-ads-cost/", permanent: true },
+    { source: "/telegram-advertising", destination: "https://telesads.org/telegram-advertising/", permanent: true },
+    { source: "/telegram-bot-development", destination: "https://telesads.org/telegram-bot-development/", permanent: true },
+    { source: "/telegram-channel-promotion", destination: "https://telesads.org/telegram-channel-promotion/", permanent: true },
+    { source: "/trading-ads", destination: "https://telesads.org/trading-ads/", permanent: true },
+    { source: "/work", destination: "https://telesads.org/work/", permanent: true },
+    { source: "/", destination: "https://telesads.org/", permanent: true }
+    ];
+  },
 };
 
 export default nextConfig;
