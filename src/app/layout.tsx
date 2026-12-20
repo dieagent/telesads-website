@@ -7,7 +7,9 @@ import Footer from "@/components/Footer";
 import { ScrollProgress } from "@/components/Visuals";
 import { ChatLauncher } from "@/components/AgentChat";
 import Cursor from "@/components/Cursor";
+import Boot from "@/components/Boot";
 import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
 
 const sans = Inter({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
 const mono = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"], display: "swap" });
@@ -146,8 +148,17 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <Script
+          id="boot-skip"
+          async={false}
+          dangerouslySetInnerHTML={{
+            __html:
+              'try{if(sessionStorage.getItem("boot-seen")||matchMedia("(prefers-reduced-motion: reduce)").matches||location.hash)document.documentElement.classList.add("boot-skip")}catch(e){}',
+          }}
+        />
       </head>
       <body className={`${sans.variable} ${mono.variable} ${serif.variable} antialiased`}>
+        <Boot />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:z-[100] focus:rounded-full focus:bg-paper focus:px-5 focus:py-2.5 focus:text-sm focus:font-medium focus:text-bg"

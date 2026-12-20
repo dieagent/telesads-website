@@ -388,3 +388,25 @@ p {
   .msg-in { animation: none; }
   .dot, .live-ping { animation: none; }
 }
+
+/* ---- Boot loader (variant B: plane draws the path) ---- */
+html.boot-skip .bootB { display: none !important; }
+.bootB { position: fixed; inset: 0; z-index: 9990; background: var(--bg); color: var(--ink); pointer-events: none; }
+.bootB-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bootB-scene.m { display: none; }
+@media (max-width: 767px) { .bootB-scene.d { display: none; } .bootB-scene.m { display: block; } }
+.bootB-path, .bootB-glow { fill: none; stroke: var(--accent); stroke-linecap: round; }
+.bootB-path { stroke-width: 2.2; }
+.bootB-glow { stroke-width: 9; opacity: 0.1; }
+.bootB-jet { opacity: 0; }
+.bootB-jet .body { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.bootB-jet .tail { fill: var(--ink); }
+.bootB-word { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 30; padding: 0 16px; }
+.bootB-word span { font-size: clamp(26px, 4.6vw, 60px); font-weight: 500; letter-spacing: -0.05em; line-height: 1.15; opacity: 0; transform: translateY(12px); filter: blur(8px); background: rgba(8, 8, 8, 0.5); padding: 0.18em 0.5em; border-radius: 0.2em; text-align: center; }
+.bootB-word .serifw { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 400; color: var(--accent); }
+.bootB--landed .bootB-word span { animation: bootBWord 0.55s var(--ease-out) 0.1s forwards; }
+@keyframes bootBWord { to { opacity: 1; transform: none; filter: blur(0); } }
+.bootB-meta { position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: space-between; padding: 0 clamp(16px, 3vw, 32px); font-family: var(--font-mono), monospace; letter-spacing: 0.15em; color: #888883; font-size: 10px; }
+.bootB-meta .bootB-pct { min-width: 36px; text-align: right; color: #c9c9c4; }
+.bootB--fade { opacity: 0; transition: opacity 0.5s ease; }
+@media (prefers-reduced-motion: reduce) { .bootB { display: none !important; } }
