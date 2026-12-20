@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Insights",
   description:
     "Practical guides on Telegram advertising, channel promotion, media buying and compliant campaigns for trading and crypto communities.",
-  alternates: { canonical: "/blog" },
+  alternates: { canonical: "/blog/" },
 };
 
 const fmt = new Intl.DateTimeFormat("en-GB", {

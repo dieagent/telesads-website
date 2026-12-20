@@ -18,7 +18,7 @@ export const links = {
   contact: "https://t.me/TeIeAd",
   agentBot: "https://t.me/TelesAgentBot",
   feedback: "https://t.me/Teles_Feedback",
-  site: "https://telesads.com",
+  site: "https://telesads.org",
   email: "work@telesads.com",
 } as const;
 

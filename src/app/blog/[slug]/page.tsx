@@ -21,7 +21,7 @@ export async function generateMetadata({
   return {
     title: p.title,
     description: p.description,
-    alternates: { canonical: `/blog/${p.slug}` },
+    alternates: { canonical: `/blog/${p.slug}/` },
     openGraph: {
       type: "article",
       url: `${links.site}/blog/${p.slug}`,

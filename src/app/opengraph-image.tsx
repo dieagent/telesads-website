@@ -125,7 +125,7 @@ export default function OpengraphImage() {
               display: "flex",
             }}
           >
-            telesads.com
+            telesads.org
           </div>
         </div>
       </div>
